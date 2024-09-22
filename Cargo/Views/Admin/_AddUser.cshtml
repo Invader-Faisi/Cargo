@@ -1,0 +1,68 @@
+﻿@model User
+@{
+}
+
+<!--  Modals for Add, Update and Delete -->
+
+<!-- Add Modal -->
+<div class="modal fade" id="addModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addModalLabel">Add New User</h5>
+        <button type="button" class="btn-close" data-mdb-ripple-init data-mdb-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form method="POST" asp-action="AddUpdateUser" asp-controller="Admin">
+      <div class="modal-body">           
+          <!-- Name input -->
+          <div data-mdb-input-init class="form-outline mb-4">
+            <input type="text" id="name" class="form-control" asp-for="User_Name" required/>
+            <label class="form-label" for="name">Name or Service</label>
+          </div>         
+
+          <!-- Email input -->
+          <div data-mdb-input-init class="form-outline mb-4">
+            <input type="email" id="email" class="form-control" asp-for="User_Email" required/>
+            <label class="form-label" for="email">Email</label>
+          </div>
+
+          <!-- Phone input -->
+          <div data-mdb-input-init class="form-outline mb-4">
+            <input type="text" id="phone" class="form-control" asp-for="User_Phone" required/>
+            <label class="form-label" for="phone">Cell Number</label>
+          </div>
+
+          <!-- Address input -->
+          <div data-mdb-input-init class="form-outline mb-4">
+            <input type="text" id="address" class="form-control" asp-for="User_Address" required/>
+            <label class="form-label" for="address">Address</label>
+          </div>
+
+          <!-- Default radio -->
+          <div data-mdb-input-init class="form-outline mb-4">
+            <div class="form-check">
+              <input class="form-check-input" type="radio" value="Customer" checked asp-for="User_Type"/>
+              <label class="form-check-label" for="customer"> Customer </label>
+            </div>
+
+            <!-- Default checked radio -->
+            <div class="form-check">
+              <input class="form-check-input" type="radio" value="Freight" asp-for="User_Type"/>
+              <label class="form-check-label" for="carrier"> Freight Carriers </label>
+            </div>
+           </div>
+
+          <!-- Password input -->
+          <div data-mdb-input-init class="form-outline mb-4">
+            <input type="password" id="password" class="form-control" asp-for="User_Password" required/>
+            <label class="form-label" for="password">Password</label>
+          </div>                   
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-mdb-ripple-init data-mdb-dismiss="modal">Close</button>
+          <button type="submit" class="btn btn-primary" id="submitButton" data-mdb-ripple-init >Add User</button>       
+      </div>
+      </form>
+    </div>
+  </div>
+</div>

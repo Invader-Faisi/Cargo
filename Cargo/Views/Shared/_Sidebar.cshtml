@@ -1,0 +1,49 @@
+﻿@{
+    string? userType = Context.Session.GetString("usertype");
+}
+<!-- Sidebar -->
+@if(userType == "Admin")
+{
+    <nav
+       id="sidebarMenu"
+       class="collapse d-lg-block sidebar collapse bg-white"
+       >
+    <div class="position-sticky">
+      <div class="list-group list-group-flush mx-3 mt-4">
+        <a
+           asp-action="Index" asp-controller="Admin"
+           class="list-group-item list-group-item-action py-2 ripple"
+           aria-current="true"
+           >
+          <i class="fas fa-tachometer-alt fa-fw me-3"></i
+            ><span>Main dashboard</span>
+        </a>
+        <a
+           asp-action="Users" asp-controller="Admin"
+           class="list-group-item list-group-item-action py-2 ripple"
+           >
+          <i class="fas fa-users fa-fw me-3"></i
+            ><span>Users</span>
+        </a>
+        <a
+           asp-action="Carriers" asp-controller="Admin"
+           class="list-group-item list-group-item-action py-2 ripple"
+           ><i class="fas fa-truck-fast fa-fw me-3"></i><span>Freight Carriers</span></a
+          >
+        <a
+           asp-action="Shipments" asp-controller="Admin"
+           class="list-group-item list-group-item-action py-2 ripple"
+           ><i class="fas fa-cart-flatbed fa-fw me-3"></i
+          ><span>Shipments</span></a
+          >
+
+        <a
+        asp-action="FeedBacks" asp-controller="Admin"
+        class="list-group-item list-group-item-action py-2 ripple"
+        ><i class="fas fa-comments fa-fw me-3"></i
+        ><span>Feedbacks</span></a
+        >
+      </div>
+    </div>
+  </nav>
+}

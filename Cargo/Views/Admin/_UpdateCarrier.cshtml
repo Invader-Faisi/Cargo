@@ -1,0 +1,61 @@
+﻿@model Company
+
+<!--  Modals for Update -->
+
+<!-- Add Modal -->
+<div class="modal fade" id="updateModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addModalLabel">Update and Approve Freight Carrier</h5>
+        <button type="button" class="btn-close" data-mdb-ripple-init data-mdb-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form method="POST" asp-action="UpdateCarrier" asp-controller="Admin">
+      <div class="modal-body">    
+          <input type="hidden" id="companyId" class="form-control" asp-for="Company_Id" required/>
+          <!-- Name input -->
+          <div data-mdb-input-init class="form-outline mb-4">
+            <input type="text" id="name" class="form-control" asp-for="Company_Name" required readonly/>
+            <label class="form-label" for="name">Carrier Name</label>
+          </div>         
+
+          <!-- Location input -->
+          <div data-mdb-input-init class="form-outline mb-4">
+            <input type="text" id="location" class="form-control" asp-for="Company_Location" required readonly/>
+            <label class="form-label" for="location">Carrier Location</label>
+          </div>
+
+          <!-- Price input -->
+          <div data-mdb-input-init class="form-outline mb-4">
+            <input type="number" min="100" id="air" class="form-control" asp-for="Company_Air_Price" required/>
+            <label class="form-label" for="air">Price Air Shipment</label>
+          </div>     
+          
+          <!-- Price input -->
+          <div data-mdb-input-init class="form-outline mb-4">
+            <input type="number" min="100" id="ship" class="form-control" asp-for="Company_Ship_Price" required/>
+            <label class="form-label" for="air">Price Ship Shipment</label>
+          </div>
+
+          <!-- Price input -->
+          <div data-mdb-input-init class="form-outline mb-4">
+            <input type="number" min="100" id="train" class="form-control" asp-for="Company_Train_Price" required/>
+            <label class="form-label" for="air">Price Train Shipment</label>
+          </div>
+
+          <!-- Approval -->
+          <div data-mdb-input-init class="form-outline mb-4">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="approval" checked  asp-for="Company_Approved"/>
+              <label class="form-check-label" for="type"> Approved </label>
+            </div>
+          </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-mdb-ripple-init data-mdb-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-primary" data-mdb-ripple-init >Update</button>       
+      </div>
+      </form>
+    </div>
+  </div>
+</div>

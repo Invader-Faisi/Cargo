@@ -1,0 +1,127 @@
+﻿@model User
+@{
+    ViewData["Title"] = "Register";
+}
+<section class="container">
+    <!-- Pills navs -->
+    <ul class="nav nav-pills nav-justified mb-3" id="ex1" role="tablist">
+      <li class="nav-item" role="presentation">
+        <a
+          class="nav-link active"
+          id="tab-login"
+          data-mdb-pill-init
+          href="#pills-login"
+          role="tab"
+          aria-controls="pills-login"
+          aria-selected="true"
+          >Login</a
+        >
+      </li>
+      <li class="nav-item" role="presentation">
+        <a
+          class="nav-link"
+          id="tab-register"
+          data-mdb-pill-init
+          href="#pills-register"
+          role="tab"
+          aria-controls="pills-register"
+          aria-selected="false"
+          >Register</a
+        >
+      </li>
+    </ul>
+    <!-- Pills navs -->
+
+    <!-- Pills content -->
+    <div class="tab-content">
+      <div
+        class="tab-pane fade show active"
+        id="pills-login"
+        role="tabpanel"
+        aria-labelledby="tab-login"
+      >
+        <form method="POST" asp-action="Login" asp-controller="Home">
+
+          <!-- Email input -->
+          <div data-mdb-input-init class="form-outline mb-4">
+            <input type="email" id="loginEmail" name="email" class="form-control" />
+            <label class="form-label" for="LoginEmail">Email</label>
+          </div>
+
+          <!-- Password input -->
+          <div data-mdb-input-init class="form-outline mb-4">
+            <input type="password" id="loginPassword" name="password" class="form-control"/>
+            <label class="form-label" for="loginPassword">Password</label>
+          </div>
+
+          <!-- Submit button -->
+          <button type="submit" class="btn btn-primary btn-block mb-4">Login in</button>
+
+        </form>
+      </div>
+      <div
+        class="tab-pane fade"
+        id="pills-register"
+        role="tabpanel"
+        aria-labelledby="tab-register"
+      >
+        <form method="POST" asp-action="Registration" asp-controller="Home">
+
+          <!-- Name input -->
+          <div data-mdb-input-init class="form-outline mb-4">
+            <input type="text" id="name" class="form-control" asp-for="User_Name" required/>
+            <label class="form-label" for="name">Name or Service</label>
+          </div>         
+
+          <!-- Email input -->
+          <div data-mdb-input-init class="form-outline mb-4">
+            <input type="email" id="email" class="form-control" asp-for="User_Email" required/>
+            <label class="form-label" for="email">Email</label>
+          </div>
+
+          <!-- Phone input -->
+          <div data-mdb-input-init class="form-outline mb-4">
+            <input type="text" id="phone" class="form-control" asp-for="User_Phone" required/>
+            <label class="form-label" for="phone">Cell Number</label>
+          </div>
+
+          <!-- Address input -->
+          <div data-mdb-input-init class="form-outline mb-4">
+            <input type="text" id="address" class="form-control" asp-for="User_Address" required/>
+            <label class="form-label" for="address">Address</label>
+          </div>
+
+          <!-- Default radio -->
+          <div data-mdb-input-init class="form-outline mb-4">
+            <div class="form-check">
+              <input class="form-check-input" type="radio" value="Customer" checked asp-for="User_Type"/>
+              <label class="form-check-label" for="type"> Customer </label>
+            </div>
+
+            <!-- Default checked radio -->
+            <div class="form-check">
+              <input class="form-check-input" type="radio" value="Freight" asp-for="User_Type"/>
+              <label class="form-check-label" for="type"> Freight Carriers </label>
+            </div>
+           </div>
+
+          <!-- Password input -->
+          <div data-mdb-input-init class="form-outline mb-4">
+            <input type="password" id="password" class="form-control" asp-for="User_Password" required/>
+            <label class="form-label" for="password">Password</label>
+          </div>
+
+          <!-- Repeat Password input -->
+          <div data-mdb-input-init class="form-outline mb-4">
+            <input type="password" id="rpassword" class="form-control" onkeyup="validate()" />
+            <label class="form-label" for="rpassword">Repeat password</label>
+          </div>
+          <label class="text-danger" id="message"></label>
+          <!-- Submit button -->
+          <button data-mdb-ripple-init type="submit" id="register" class="btn btn-primary btn-block mb-3">Register</button>          
+        </form>
+      </div>
+    </div>
+    <!-- Pills content -->
+</section>
+

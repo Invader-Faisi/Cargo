@@ -1,0 +1,76 @@
+﻿@model IEnumerable<User>
+@{
+    ViewData["Title"] = "Users";
+}
+<div class="admin">
+<section class="mb-4">
+    <div class="card">
+        <div class="card-header py-3 d-flex justify-content-between">
+                <h5 class="mb-0 text-primary"><strong>Users</strong></h5>
+                <button type="button" class="btn btn-success btn-sm btn-rounded" data-mdb-ripple-init data-mdb-modal-init data-mdb-target="#addModal">
+                  Add
+                </button>
+            </div>
+            <div class="card-body">
+        <table class="table align-middle mb-0 bg-white">
+  <thead class="bg-light">
+    <tr>
+      <th>Name</th>
+      <th>Address</th>
+      <th>Type</th>
+      <th></th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    @foreach(var user in Model)
+    {                         
+     <tr>
+      <td>
+        <div class="d-flex align-items-center">
+         <i class="fas fa-user-circle text-success fa-2x me-4"></i>
+          <div class="ms-3">
+            <p class="fw-bold mb-1">@user.User_Name</p>
+            <p class="text-muted mb-0">@user.User_Email</p>
+          </div>
+        </div>
+      </td>
+      <td>
+        <p class="fw-normal mb-1">@user.User_Address</p>
+        <p class="text-muted mb-0">@user.User_Phone</p>
+      </td>
+      <td>
+        <span class="badge badge-success rounded-pill d-inline">@user.User_Type</span>
+      </td>
+      <td colspan="2" style="text-align: center; vertical-align: middle;">
+          <button type="button" class="btn btn-info btn-sm btn-rounded"
+            data-id="@user.User_Id" 
+            data-name="@user.User_Name" 
+            data-email="@user.User_Email" 
+            data-phone="@user.User_Phone"
+            data-address="@user.User_Address"
+            data-type="@user.User_Type"
+            data-password="@user.User_Password"
+            data-action="update"
+            data-mdb-ripple-init data-mdb-modal-init data-mdb-target="#addModal">
+            Update
+        </button>
+
+        <form method="POST"  asp-action="DeleteUser" asp-controller="Admin" asp-route-userId="@user.User_Id" style="display:inline;">            
+            <button type="button" class="btn btn-danger btn-sm btn-rounded" 
+                onclick="confirmDelete(this.form)">
+                Delete
+            </button>
+        </form>
+
+      </td>      
+    </tr>   
+    }
+  </tbody>
+</table>
+</div>
+</div>
+    </section>
+</div>
+
+<partial name="_AddUser" model = "new User()"/>

@@ -1,0 +1,46 @@
+﻿@model User
+@{
+    string? userid = Context.Session.GetString("userid");
+}
+
+<form method="POST" asp-action="UpdateProfile" asp-controller="Home">
+    <!-- Name input -->
+    <div data-mdb-input-init class="form-outline mb-4">
+    <input type="text" id="name" class="form-control" asp-for="User_Name" required/>
+    <label class="form-label" for="name">User Name</label>
+    </div>         
+
+    <!-- Email input -->
+    <div data-mdb-input-init class="form-outline mb-4">
+    <input type="email" id="email" class="form-control" asp-for="User_Email" required/>
+    <label class="form-label" for="email">Email</label>
+    </div>
+
+    <!-- Phone input -->
+    <div data-mdb-input-init class="form-outline mb-4">
+    <input type="text" id="phone" class="form-control" asp-for="User_Phone" required/>
+    <label class="form-label" for="phone">Cell Number</label>
+    </div>
+
+    <!-- Address input -->
+    <div data-mdb-input-init class="form-outline mb-4">
+    <input type="text" id="address" class="form-control" asp-for="User_Address" required/>
+    <label class="form-label" for="address">Address</label>
+    </div>
+
+    <!-- Password input -->
+    <div data-mdb-input-init class="form-outline mb-4">
+    <input type="password" id="password" class="form-control" asp-for="User_Password" required/>
+    <label class="form-label" for="password">Password</label>
+    </div>
+
+    <!-- User ID for Update -->
+    <div data-mdb-input-init class="form-outline mb-4">
+    <input type="hidden" id="companyId" class="form-control" asp-for="User_Id"/>
+    </div>
+
+    <!-- Submit button -->
+    <button data-mdb-ripple-init type="submit" class="btn btn-primary btn-block mb-3">
+    Update
+    </button>
+    </form>

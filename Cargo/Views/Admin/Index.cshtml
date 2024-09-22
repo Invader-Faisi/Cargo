@@ -1,0 +1,98 @@
+﻿@{
+    ViewData["Title"] = "Admin Home";
+}
+<div class="admin">
+<section class="mb-4">
+        <div class="card">
+            <div class="card-header py-3">
+                <h5 class="mb-0 text-primary"><strong>DASHBOARD</strong></h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-xl-6 col-md-12 mb-4">
+                        <div class="card shadow-1-strong">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between p-md-1">
+                                    <div class="d-flex flex-row">
+                                        <div class="align-self-center">
+                                            <i class="fas fa-users text-info fa-3x me-4"></i>
+                                        </div>
+                                        <div>
+                                            <h4>Users</h4>
+                                            <p class="mb-0">Users Accounts</p>
+                                        </div>
+                                    </div>
+                                    <div class="align-self-center">
+                                        <h2 class="h1 mb-0">@ViewBag.total_users</h2>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-6 col-md-12 mb-4">
+                        <div class="card shadow-1-strong">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between p-md-1">
+                                    <div class="d-flex flex-row">
+                                        <div class="align-self-center">
+                                            <i class="fas fa-truck-fast text-warning fa-3x me-4"></i>
+                                        </div>
+                                        <div>
+                                            <h4>Freight Carriers</h4>
+                                            <p class="mb-0">Carrier Services</p>
+                                        </div>
+                                    </div>
+                                    <div class="align-self-center">
+                                        <h2 class="h1 mb-0">@ViewBag.total_carriers</h2>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>       
+                <div class="row">
+                    <div class="col-xl-6 col-md-12 mb-4">
+                        <div class="card shadow-1-strong">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-evenly p-md-1">
+                                    <div class="d-flex flex-row">
+                                        <div class="align-self-center">
+                                            <i class="fas fa-cart-flatbed text-success fa-3x me-4"></i>
+                                        </div>
+                                        <div>
+                                            <h4>Shipments</h4>
+                                            <p class="mb-0">Shipments</p>
+                                        </div>
+                                    </div>
+                                    <div class="align-self-center">
+                                        <h2 class="h1 mb-0">@ViewBag.total_shipments</h2>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>                    
+                    <div class="col-xl-6 col-md-12 mb-4">
+                        <div class="card shadow-1-strong">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-evenly p-md-1">
+                                    <div class="d-flex flex-row">
+                                        <div class="align-self-center">
+                                            <i class="fas fa-comments text-danger fa-3x me-4"></i>
+                                        </div>
+                                        <div>
+                                            <h4>Feedbacks</h4>
+                                            <p class="mb-0">Feedbacks</p>
+                                        </div>
+                                    </div>
+                                    <div class="align-self-center">
+                                        <h2 class="h1 mb-0">@ViewBag.total_feedbacks</h2>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

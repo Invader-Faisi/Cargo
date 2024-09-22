@@ -1,0 +1,172 @@
+﻿@{
+    string? userid = Context.Session.GetString("userid");
+    string? username = Context.Session.GetString("username");
+    string? usertype = Context.Session.GetString("usertype");
+}
+
+<!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-body-tertiary fixed-top">
+          <!-- Container wrapper -->
+          <div class="container">
+            <!-- Toggle button -->           
+
+        @if(usertype == "Admin")
+        {
+        <button class="navbar-toggler" type="button" data-mdb-collapse-init data-mdb-target="#sidebarMenu"
+        aria-controls="sidebarMenu" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="fas fa-bars"></i>
+        </button>
+        }
+        else
+        {
+            <button
+              data-mdb-collapse-init
+              class="navbar-toggler"
+              type="button"
+              data-mdb-target="#navbarSupportedContent"
+              aria-controls="navbarSupportedContent"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <i class="fas fa-bars"></i>
+            </button>
+        }
+
+            <!-- Collapsible wrapper -->
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+              <!-- Navbar brand -->
+              <a class="navbar-brand mt-2 mt-lg-0 text-primary" href="#">
+                <b><i>OCMS</i></b>
+              </a>
+
+            @if(userid != null)
+            {
+                @if(usertype == "Customer")
+                {
+                  <!-- Left links -->
+                  <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                      <a class="nav-link" asp-action="Index" asp-controller="Customer" >Home</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" asp-route-userId="@userid" asp-action="Shipments" asp-controller="Customer">Bookings</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" asp-action="Tracking" asp-controller="Customer">Tracking</a>
+                    </li>
+                  </ul>
+                  <!-- Left links -->  
+                }
+
+                @if(usertype == "Freight")
+                {
+                  <!-- Left links -->
+                  <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                      <a class="nav-link" asp-route-userId="@userid" asp-action="Index" asp-controller="Freight">Bookings</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" asp-route-userId="@userid" asp-action="Status" asp-controller="Freight">Status</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" asp-route-userId="@userid" asp-action="FeedBacks" asp-controller="Freight">Feebacks</a>
+                    </li>
+                  </ul>
+                  <!-- Left links -->  
+                }
+              
+            }
+
+
+            </div>
+            <!-- Collapsible wrapper -->
+
+            <!-- Right elements -->
+            <div class="d-flex align-items-center">
+              
+            @if (userid != null)
+            {
+                <!-- Notifications -->
+                <div class="dropdown">
+                    <a
+                    data-mdb-dropdown-init
+                    class="text-reset me-3 dropdown-toggle hidden-arrow"
+                    href="#"
+                    id="navbarDropdownMenuLink"
+                    role="button"
+                    aria-expanded="false"
+                    >
+                        <i class="fas fa-bell"></i>
+                        <span class="badge rounded-pill badge-notification bg-danger">1</span>
+                    </a>
+                    <ul
+                    class="dropdown-menu dropdown-menu-end"
+                    aria-labelledby="navbarDropdownMenuLink"
+                    >
+                        <li>
+                            <a class="dropdown-item" href="#">Some news</a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="#">Another news</a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="#">Something else here</a>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Avatar -->
+                <div class="dropdown">
+                    <a
+                  data-mdb-dropdown-init
+                  class="dropdown-toggle d-flex align-items-center hidden-arrow"
+                  href="#"
+                  id="navbarDropdownMenuAvatar"
+                  role="button"
+                  aria-expanded="false"
+                >
+                  <img
+                    src="https://mdbcdn.b-cdn.net/img/new/avatars/2.webp"
+                    class="rounded-circle"
+                    height="25"
+                    alt="Black and White Portrait of a Man"
+                    loading="lazy"
+                  />
+                </a>
+                <ul
+                  class="dropdown-menu dropdown-menu-end"
+                  aria-labelledby="navbarDropdownMenuAvatar"
+                >                
+                <li>
+                <a class="dropdown-item" href="#">@username</a>
+                </li>
+                @if(usertype == "Freight")
+                {
+                <li>
+                <a class="dropdown-item" asp-route-userId="@userid" asp-action="Profile" asp-controller="Freight">User Profile</a>
+                </li>
+                <li>
+                <a class="dropdown-item" asp-route-userId="@userid" asp-action="Carrier" asp-controller="Freight">Freight Carrier Profile</a>
+                </li>
+                }
+                @if(usertype == "Customer")
+                {
+                <li>
+                <a class="dropdown-item" asp-route-userId="@userid" asp-action="Profile" asp-controller="Customer">User Profile</a>
+                </li>
+                }
+                <li>
+                <a class="dropdown-item" asp-action="Logout" asp-controller="Home">Logout</a>
+                </li> 
+                
+
+                  
+                </ul>
+              </div>
+            }
+          
+            </div>
+            <!-- Right elements -->
+          </div>
+          <!-- Container wrapper -->
+        </nav>
+        <!-- Navbar -->

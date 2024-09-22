@@ -1,0 +1,157 @@
+﻿@{
+    ViewData["Title"] = "Tracking";
+}
+
+<section>
+  <div class="container py-5 h-100">
+       <h5 class="mb-3 text-primary text-center"><strong>Track Your Order</strong></h5>
+    <div class="row d-flex justify-content-center align-items-center h-100">
+      <div class="col-lg-8 col-xl-6">
+          <form method="post" asp-action="SearchShipment" asp-controller="Customer">
+              <div class="input-group mb-3">
+                  <div class="form-outline" data-mdb-input-init>
+                    <input type="search" id="search" name="search" class="form-control" />
+                    <label class="form-label" for="search">Search</label>
+                  </div>
+                  <button type="submit" class="btn" style="background-color: #f37a27;" data-mdb-ripple-init>
+                    <i class="fas fa-search text-white"></i>
+                  </button>
+              </div>
+          </form>
+                @if(TempData["Tracking"] != null)
+                {
+                   <div class="card border-top border-bottom border-3" style="border-color: #f37a27 !important;">
+                      <div class="card-body p-5">
+
+                        <p class="lead fw-bold mb-5" style="color: #f37a27;">Shipment Reciept</p>
+
+                        <div class="row">
+                          <div class="col mb-3">
+                            <p class="small text-muted mb-1">Order Date</p>
+                            <p>@TempData["OrderDate"]</p>
+                          </div>
+                          <div class="col mb-3">
+                            <p class="small text-muted mb-1">Shipment No.</p>
+                            <p>@TempData["Tracking"]</p>
+                          </div>
+                        </div>
+
+                        <div class="mx-n5 px-5 py-4" style="background-color: #f2f2f2;">
+                          <div class="row">
+                              <div class="col-md-5 col-lg-6">
+                              <p class="mb-0">Pickup Address</p>
+                            </div>
+                            <div class="col-md-7 col-lg-6">
+                              <p>@TempData["Origin"]</p>
+                            </div>
+                          </div>
+                          <div class="row mb-2">
+                              <div class="col-md-5 col-lg-6">
+                              <p class="mb-0">Destination Address</p>
+                            </div>
+                            <div class="col-md-7 col-lg-6">
+                              <p class="mb-0">@TempData["Destination"]</p>
+                            </div>
+                          </div>
+                          <div class="row mb-2">
+                            <div class="col-md-5 col-lg-6">
+                              <p class="mb-0">Expected Delivery</p>
+                            </div>
+                            <div class="col-md-7 col-lg-6">
+                              <p class="mb-0">@TempData["Delivery"]</p>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="row my-4">
+                            <div class="d-flex justify-content-between align-items-center">
+                              <p class="mb-0">Payment</p>
+                              <p class="lead fw-bold mb-0 text-right" style="color: #f37a27;">$@TempData["Payment"]</p>
+                            </div>
+                        </div>
+
+                        <p class="lead fw-bold mb-4 pb-2" style="color: #f37a27;">Tracking Order</p>
+
+                        <div class="row">
+                          <div class="col-lg-12">
+
+                            <div class="horizontal-timeline">
+
+                              <ul class="list-inline items d-flex justify-content-between">
+                                  @if(@TempData["Status"]?.ToString() == "Ordered")
+                                {
+                                    <li class="list-inline-item items-list">
+                                    <p class="py-1 px-2 rounded text-white" style="background-color: #f37a27;">Ordered</p>
+                                    </li>
+                                    <li class="list-inline-item items-list text-end" style="margin-right: 8px;">
+                                        <p style="margin-right: -8px;">In Transit</p>
+                                    </li>
+                                    <li class="list-inline-item items-list text-end" style="margin-right: 8px;">
+                                        <p style="margin-right: -8px;">Shipping</p>
+                                    </li>
+                                    <li class="list-inline-item items-list text-end" style="margin-right: 8px;">
+                                        <p style="margin-right: -8px;">Delivered</p>
+                                    </li>
+                                }
+
+                                 @if(@TempData["Status"]?.ToString() == "InTransit")
+                                {
+                                    <li class="list-inline-item items-list">
+                                    <p class="py-1 px-2 rounded text-white" style="background-color: #f37a27;">Ordered</p>
+                                    </li>
+                                    <li class="list-inline-item items-list">
+                                        <p class="py-1 px-2 rounded text-white" style="background-color: #f37a27;">In Transit</p>
+                                    </li>
+                                    <li class="list-inline-item items-list text-end" style="margin-right: 8px;">
+                                        <p style="margin-right: -8px;">Shipping</p>
+                                    </li>
+                                    <li class="list-inline-item items-list text-end" style="margin-right: 8px;">
+                                        <p style="margin-right: -8px;">Delivered</p>
+                                    </li>             
+                                }
+
+                                 @if(@TempData["Status"]?.ToString() == "Shipping")
+                                {
+                                    <li class="list-inline-item items-list">
+                                    <p class="py-1 px-2 rounded text-white" style="background-color: #f37a27;">Ordered</p>
+                                    </li>
+                                    <li class="list-inline-item items-list">
+                                        <p class="py-1 px-2 rounded text-white" style="background-color: #f37a27;">In Transit</p>
+                                    </li>
+                                    <li class="list-inline-item items-list">
+                                        <p class="py-1 px-2 rounded text-white" style="background-color: #f37a27;">Shipping</p>
+                                    </li>
+                                    <li class="list-inline-item items-list text-end" style="margin-right: 8px;">
+                                        <p style="margin-right: -8px;">Delivered</p>
+                                    </li>               
+                                }
+
+                                 @if(@TempData["Status"]?.ToString() == "Delivered")
+                                {
+                                    <li class="list-inline-item items-list">
+                                    <p class="py-1 px-2 rounded text-white" style="background-color: #f37a27;">Ordered</p>
+                                    </li>
+                                    <li class="list-inline-item items-list">
+                                        <p class="py-1 px-2 rounded text-white" style="background-color: #f37a27;">In Transit</p>
+                                    </li>
+                                    <li class="list-inline-item items-list">
+                                        <p class="py-1 px-2 rounded text-white" style="background-color: #f37a27;">Shipping</p>
+                                    </li>
+                                    <li class="list-inline-item items-list">
+                                        <p class="py-1 px-2 rounded text-white" style="background-color: #f37a27;">Delivered</p>
+                                    </li>               
+                                }                    
+
+                              </ul>
+
+                            </div>
+
+                          </div>
+                        </div>
+                      </div>
+                    </div> 
+                }                
+      </div>
+    </div>
+  </div>
+</section>

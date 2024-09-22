@@ -1,0 +1,41 @@
+﻿@model Notification
+@{
+}
+<!-- Modal -->
+<div class="modal fade" id="notificationModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Add Notification</h5>
+        <button type="button" class="btn-close" data-mdb-ripple-init data-mdb-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form method="post" asp-action="AddNotification" asp-controller="Admin">
+      <div class="modal-body">          
+          <!-- Desc input -->
+          <div data-mdb-input-init class="form-outline mb-4">
+            <textarea rows="3" class="form-control" id="feedback" asp-for="Notification_Message" required></textarea>
+            <label class="form-label" for="feedback">Notification</label>
+          </div>
+          <!-- Default radio -->
+          <div data-mdb-input-init class="form-outline mb-4">
+            <div class="form-check">
+              <input class="form-check-input" type="radio" id="customer" value="" asp-for="User_Id" />
+              <label class="form-check-label" for="type"> Customer </label>
+            </div>
+
+            <!-- Default checked radio -->
+            <div class="form-check">
+              <input class="form-check-input" type="radio" id="carrier" value="" asp-for="User_Id" />
+              <label class="form-check-label" for="type"> Freight Carriers </label>
+            </div>
+           </div>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-mdb-ripple-init data-mdb-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-primary" data-mdb-ripple-init>Add Notification</button>
+      </div>
+      </form>
+    </div>
+  </div>
+</div>

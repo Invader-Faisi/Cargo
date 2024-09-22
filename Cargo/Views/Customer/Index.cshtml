@@ -1,0 +1,43 @@
+﻿@model IEnumerable<Company>
+@{
+    ViewData["Title"] = "Companies";
+    string? userId = Context.Session.GetString("userid");
+}
+<section>
+    <div class="container">
+    <h4 class="mb-3 text-primary"><strong>Carrier Services</strong></h4>
+    <div class="d-flex flex-row flex-wrap gap-1">        
+        @if(Model == null || !Model.Any())
+        {
+            <div class="alert alert-danger text-danger fw-bold h1">@ViewData["Companies_Not_Found"]</div>
+        }
+        else
+        {
+             @foreach (var company in Model)
+            {
+                <div class="card mb-3" style="flex-basis: 33%;">
+                  <div class="card-header text-center fw-bold">@company.Company_Name</div>
+                  <div class="card-body">
+                      <div class="d-flex justify-content-between align-content-center">
+                        <h5 class="card-title text-primary">Services</h5>
+                        <h5 class="card-title text-primary">Pricing</h5>
+                      </div>
+            
+                    <ul class="list-group list-group-light">
+                      <li class="list-group-item d-flex justify-content-between"><span>By Train</span> <span>$ @company.Company_Train_Price</span></li>
+                      <li class="list-group-item d-flex justify-content-between"><span>By Ship</span> <span>$ @company.Company_Ship_Price</span></li>
+                      <li class="list-group-item d-flex justify-content-between"><span>By Air</span> <span>$ @company.Company_Air_Price</span></li>
+                    </ul>   
+                    <p class="card-text text-muted fst-italic">* GST charges will be added according to your country</p>
+                    <p class="card-text">@company.Company_Location</p>
+                  </div>
+                    <div class="card-footer text-end">
+                        <a class="btn btn-info" data-mdb-ripple-init asp-route-companyId="@company.Company_Id" asp-route-userId="@userId" asp-action="Booking" asp-controller="Customer">Book Shipment</a>
+                    </div>
+                </div>
+            }
+        }
+
+       </div>
+    </div>
+</section>
